@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Profile</title>
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background: #f3f4f6;
+            padding: 40px;
+        }
+        .card {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        h2 {
+            color: #333;
+            text-align: center;
+        }
+        .info {
+            margin-top: 20px;
+            font-size: 17px;
+            color: #555;
+        }
+        .logout-btn {
+            margin-top: 25px;
+            width: 100%;
+            background: #2575fc;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Welcome, {{ user.username }} 👋</h2>
+
+    <div class="info">
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Member Since:</strong> {{ user.date_joined }}</p>
+    </div>
+
+    <a href="{% url 'logout' %}">
+        <button class="logout-btn">Logout</button>
+    </a>
+</div>
+
+</body>
+</html>
